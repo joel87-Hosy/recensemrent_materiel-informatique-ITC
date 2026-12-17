@@ -151,6 +151,15 @@
       </div>
 
       <div class="question-card">
+        <label class="q-title" for="etatMateriel">État du matériel<span class="req">*</span></label>
+        <select id="etatMateriel" required>
+          <option value="" disabled selected>Choisir l'état du matériel</option>
+          <option value="En service">En service</option>
+          <option value="Hors service">Hors service</option>
+        </select>
+      </div>
+
+      <div class="question-card">
         <label class="q-title">Photo du matériel<span class="req">*</span></label>
         <label for="photoInput" class="camera-btn">Prendre une photo (Caméra)</label>
         <input type="file" id="photoInput" accept="image/*" capture="environment" required>
