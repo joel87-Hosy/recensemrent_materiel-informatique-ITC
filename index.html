@@ -146,7 +146,6 @@
 
       <div class="question-card">
         <label class="q-title">Photo du vehicule<span class="req">*</span></label>
-        <!-- capture="environment" ouvre directement la caméra arrière sur mobile -->
         <label for="photoInput" class="camera-btn">Prendre une photo (Caméra)</label>
         <input type="file" id="photoInput" accept="image/*" capture="environment" required>
         <div id="photoStatus">Aucune photo prise pour le moment.</div>
@@ -159,7 +158,8 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "TON_URL_APPS_SCRIPT";
+    // Remplace cette valeur par l'URL /exec de ton déploiement Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNI1A4b7gHCCCCfYNl-aGFX7Ix9wYdCOx_x82HkRUHvVBQFRQKDzj56Q2UubcmADc/exec";
     let photoBase64 = "";
 
     function compressImage(file, maxWidth = 1280, quality = 0.72) {
@@ -213,6 +213,12 @@
       e.preventDefault();
       const msgBox = document.getElementById("messageBox");
       const btn = document.getElementById("submitBtn");
+
+      if (!SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+        msgBox.style.color = "#d93025";
+        msgBox.textContent = "Erreur : SCRIPT_URL n'est pas encore configurée avec l'URL Google Apps Script.";
+        return;
+      }
 
       if (!photoBase64) {
         msgBox.style.color = "#d93025";
