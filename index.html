@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recensement des véhicules et conducteurs</title>
+  <title>Recensement du matériel informatique</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -52,7 +52,7 @@
       color: #d93025;
       margin-left: 2px;
     }
-    input[type="text"] {
+    input[type="text"], select {
       width: 100%;
       border: none;
       border-bottom: 1.5px solid #dadce0;
@@ -61,7 +61,7 @@
       outline: none;
       background: transparent;
     }
-    input[type="text"]:focus {
+    input[type="text"]:focus, select:focus {
       border-bottom-color: #673ab7;
     }
     .camera-btn {
@@ -119,14 +119,14 @@
 <body>
   <div class="container">
     <div class="header-card">
-      <h1>Recensement des véhicules et conducteurs</h1>
+      <h1>Recensement du matériel informatique</h1>
       <p class="required-note">* Indique une question obligatoire</p>
     </div>
 
     <form id="recensementForm">
       <div class="question-card">
-        <label class="q-title" for="conducteur">Nom et Prénoms du conducteur<span class="req">*</span></label>
-        <input type="text" id="conducteur" placeholder="Votre réponse" required>
+        <label class="q-title" for="utilisateur">Nom et Prénoms de l'utilisateur<span class="req">*</span></label>
+        <input type="text" id="utilisateur" placeholder="Votre réponse" required>
       </div>
 
       <div class="question-card">
@@ -135,21 +135,27 @@
       </div>
 
       <div class="question-card">
-        <label class="q-title" for="matricule">Numéro de Matricule du Véhicule utilisé<span class="req">*</span></label>
-        <input type="text" id="matricule" placeholder="Votre réponse" required>
+        <label class="q-title" for="typeMateriel">Type de matériel<span class="req">*</span></label>
+        <select id="typeMateriel" required>
+          <option value="" disabled selected>Choisir un type de matériel</option>
+          <option value="Ordinateur de bureau">Ordinateur de bureau</option>
+          <option value="Ordinateur portable">Ordinateur portable</option>
+          <option value="Imprimante">Imprimante</option>
+          <option value="Autre matériel informatique">Autre matériel informatique</option>
+        </select>
       </div>
 
       <div class="question-card">
-        <label class="q-title" for="marqueCouleur">Marque et couleur du vehicule<span class="req">*</span></label>
-        <input type="text" id="marqueCouleur" placeholder="Votre réponse" required>
+        <label class="q-title" for="infosMateriel">Marque, modèle et numéro de série<span class="req">*</span></label>
+        <input type="text" id="infosMateriel" placeholder="Ex. : HP ProBook 450, N/S 5CD..." required>
       </div>
 
       <div class="question-card">
-        <label class="q-title">Photo du vehicule<span class="req">*</span></label>
+        <label class="q-title">Photo du matériel<span class="req">*</span></label>
         <label for="photoInput" class="camera-btn">Prendre une photo (Caméra)</label>
         <input type="file" id="photoInput" accept="image/*" capture="environment" required>
         <div id="photoStatus">Aucune photo prise pour le moment.</div>
-        <img id="preview" alt="Aperçu de la photo du véhicule">
+        <img id="preview" alt="Aperçu de la photo du matériel">
       </div>
 
       <button type="submit" class="submit-btn" id="submitBtn">Envoyer</button>
@@ -158,7 +164,6 @@
   </div>
 
   <script>
-    // Remplace cette valeur par l'URL /exec de ton déploiement Apps Script
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlNI1A4b7gHCCCCfYNl-aGFX7Ix9wYdCOx_x82HkRUHvVBQFRQKDzj56Q2UubcmADc/exec";
     let photoBase64 = "";
 
@@ -222,7 +227,7 @@
 
       if (!photoBase64) {
         msgBox.style.color = "#d93025";
-        msgBox.textContent = "Veuillez prendre une photo du véhicule avant d'envoyer.";
+        msgBox.textContent = "Veuillez prendre une photo du matériel avant d'envoyer.";
         return;
       }
 
@@ -232,10 +237,10 @@
       msgBox.textContent = "Enregistrement des données et de la photo...";
 
       const payload = {
-        conducteur: document.getElementById("conducteur").value.trim(),
+        utilisateur: document.getElementById("utilisateur").value.trim(),
         fonctionService: document.getElementById("fonctionService").value.trim(),
-        matricule: document.getElementById("matricule").value.trim(),
-        marqueCouleur: document.getElementById("marqueCouleur").value.trim(),
+        typeMateriel: document.getElementById("typeMateriel").value,
+        infosMateriel: document.getElementById("infosMateriel").value.trim(),
         photoBase64: photoBase64
       };
 
